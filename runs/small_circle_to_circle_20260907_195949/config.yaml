@@ -1,0 +1,83 @@
+adaptive_regularization:
+  alpha: 0.1
+  enabled: false
+  max_scale: 1.0
+  min_scale: 0.0001
+  primary_keys:
+  - pde
+  - D_free
+  - neumann
+  - D_mismatch
+  reg_keys:
+  - anchor
+  - det_J
+  - tangential_stretch_variance
+adjoint_weights:
+  adjoint_D_free: 10.0
+  adjoint_N_fixed: 10.0
+  adjoint_pde: 1.0
+arch_type: resnet
+data_module: data.small_circle_to_circle
+early_stopping:
+  combination_mode: and
+  enabled: true
+  min_epochs: 600
+  monitor: physical_loss
+  no_improvement_enabled: true
+  no_improvement_min_delta: 0.01
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 50
+  plateau_enabled: true
+  quality_enabled: true
+  quality_max: 0.01
+  quality_monitor: D_mismatch_relative
+  threshold: 0.01
+  window_size: 100
+epochs: 2000
+gamma_pretrain_epochs: 100
+hidden_dim: 128
+jacobian_guard:
+  enabled: true
+  min_det: 0.05
+learning_rates:
+  adjoint: 0.001
+  geometry: 0.0008
+  state: 0.001
+lr: 0.001
+n_bnd: 400
+n_int: 2000
+num_layers: 6
+pretraining_early_stopping:
+  adjoint_monitor: adjoint_total
+  adjoint_relative_target: 0.01
+  enabled: true
+  state_monitor: physical_loss
+  state_relative_target: 0.01
+save_dir: results/small_circle_to_circle_20260907_195949
+save_freq: 100
+seed: 1234
+shape_weight: 1.0
+staged_regularization:
+  det_J:
+    final_weight: 0.05
+    initial_weight: 10.0
+  enabled: false
+  ramp_epochs: 100
+  relative_to_geometry_start: true
+  translation_end_epoch: 500
+stagnation_escape:
+  cooldown: 100
+  enabled: true
+  parameter_noise_std: 0.0001
+  reset_optimizer_state: true
+weights:
+  D_fixed: 50.0
+  D_free: 50.0
+  N_free: 0.0
+  anchor: 500.0
+  det_J: 0.5
+  fold: 0.0
+  fold_epsilon: 0.1
+  neumann_fixed: 100.0
+  pde: 10.0
+  tangential_stretch_variance: 0.5

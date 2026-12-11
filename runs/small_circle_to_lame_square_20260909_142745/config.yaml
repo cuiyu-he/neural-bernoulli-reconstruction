@@ -1,0 +1,82 @@
+adaptive_regularization:
+  alpha: 0.1
+  beta: 0.01
+  enabled: true
+  max_scale: 1.0
+  min_scale: 0.0001
+  primary_keys:
+  - pde
+  - D_free
+  - neumann
+  - D_mismatch
+  reg_keys:
+  - fold
+  start_epoch: 1400
+  update_freq: 10
+arch_type: resnet
+data_module: data.small_circle_to_lame_square
+early_stopping:
+  combination_mode: and
+  enabled: true
+  min_epochs: 2600
+  monitor: physical_loss
+  no_improvement_enabled: true
+  no_improvement_min_delta: 0.001
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 50
+  plateau_enabled: true
+  quality_enabled: true
+  quality_max: 0.003
+  quality_monitor: D_mismatch_relative
+  threshold: 0.003
+  window_size: 100
+epochs: 8000
+gamma_pretrain_epochs: 1000
+hidden_dim: 128
+lr: 0.001
+n_bnd: 800
+n_int: 3000
+num_layers: 6
+pde_type: pinn
+pretraining_early_stopping:
+  enabled: false
+save_dir: results/small_circle_to_lame_square_20260909_142745
+save_freq: 100
+seed: 1234
+staged_regularization:
+  enabled: true
+  phases:
+  - name: uniform_expansion
+    start_epoch: 1000
+    weights:
+      arc_length: 0.0
+      det_J: 0.0
+      fold: 0.0
+      jacobian_identity: 0.0
+      tangential_stretch_variance: 50.0
+  - name: general_deformation
+    start_epoch: 1400
+    weights:
+      arc_length: 0.0
+      det_J: 0.0
+      fold: 1.0
+      jacobian_identity: 0.0
+      tangential_stretch_variance: 0.0
+stagnation_escape:
+  cooldown: 100
+  enabled: false
+  parameter_noise_std: 0.0001
+  reset_optimizer_state: true
+weights:
+  D_fixed: 5.0
+  D_free: 10.0
+  N_free: 0.0
+  anchor: 50.0
+  arc_length: 0.0
+  det_J: 0.0
+  fold: 1.0
+  fold_epsilon: 0.1
+  jacobian_identity: 0.0
+  neumann_fixed: 10.0
+  pde: 1.5
+  tangential_stretch_variance: 0.5

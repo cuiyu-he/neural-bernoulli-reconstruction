@@ -1,0 +1,93 @@
+adaptive_regularization:
+  alpha: 0.1
+  beta: 0.01
+  enabled: true
+  max_scale: 1.0
+  min_scale: 0.0001
+  primary_keys:
+  - pde
+  - D_free
+  - neumann
+  - D_mismatch
+  reg_keys:
+  - det_J
+  - tangential_stretch_variance
+  start_after_geometry_epochs: 1500
+  update_freq: 10
+arch_type: resnet
+data_module: data.circle_to_flower
+early_stopping:
+  combination_mode: and
+  enabled: true
+  min_epochs: 3500
+  min_geometry_epochs: 1800
+  monitor: physical_loss
+  no_improvement_enabled: true
+  no_improvement_min_delta: 0.001
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 50
+  plateau_enabled: true
+  quality_enabled: true
+  quality_max: 0.0001
+  quality_monitor: D_mismatch_relative
+  threshold: 0.003
+  window_size: 100
+epochs: 10000
+gamma_pretrain_epochs: 1000
+geometry_efficiency_points: 256
+hidden_dim: 128
+lr: 0.001
+multi_pde: true
+n_bnd: 1500
+n_int: 3000
+num_layers: 6
+pretraining_early_stopping:
+  enabled: true
+  monitor: inner_total
+  relative_target: 0.01
+save_dir: results/multi_pde_circle_to_flower_20260730_114501
+save_freq: 100
+seed: 1234
+staged_regularization:
+  enabled: true
+  phases:
+  - name: translation
+    start_epoch: 0
+    weights:
+      arc_length: 50.0
+      det_J: 50.0
+      jacobian_identity: 100.0
+      tangential_stretch_variance: 0.5
+  - name: uniform_expansion
+    start_epoch: 500
+    transition_epochs: 200
+    weights:
+      arc_length: 0.0
+      det_J: 0.05
+      jacobian_identity: 0.0
+      tangential_stretch_variance: 50.0
+  - name: general_deformation
+    start_epoch: 1700
+    transition_epochs: 200
+    weights:
+      arc_length: 0.0
+      det_J: 0.05
+      jacobian_identity: 0.0
+      tangential_stretch_variance: 0.5
+  relative_to_geometry_start: true
+stagnation_escape:
+  cooldown: 100
+  enabled: true
+  parameter_noise_std: 0.0001
+  reset_optimizer_state: true
+weights:
+  D_fixed: 50.0
+  D_free: 50.0
+  N_free: 0.0
+  anchor: 500.0
+  arc_length: 0.0
+  det_J: 0.05
+  jacobian_identity: 0.0
+  neumann_fixed: 100.0
+  pde: 10.0
+  tangential_stretch_variance: 0.5
