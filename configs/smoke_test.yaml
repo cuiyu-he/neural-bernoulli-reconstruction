@@ -1,0 +1,48 @@
+data_module: data.small_circle_to_circle
+seed: 1234
+gamma_pretrain_epochs: 1
+epochs: 2
+lr: 0.001
+learning_rates:
+  state: 0.001
+  adjoint: 0.001
+  geometry: 0.0008
+adjoint_weights:
+  adjoint_pde: 1.0
+  adjoint_D_free: 10.0
+  adjoint_N_fixed: 10.0
+shape_weight: 1.0
+n_int: 100
+n_bnd: 40
+save_freq: 1
+save_dir: results/smoke_test
+hidden_dim: 32
+num_layers: 2
+arch_type: mlp
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.5
+  fold: 0.0
+  fold_epsilon: 0.1
+  tangential_stretch_variance: 0.0
+early_stopping:
+  enabled: false
+
+adaptive_regularization:
+  enabled: true
+  reg_keys: ['anchor', 'det_J', 'tangential_stretch_variance']
+  primary_keys: ['pde', 'D_free', 'neumann', 'D_mismatch']
+  alpha: 0.1
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4

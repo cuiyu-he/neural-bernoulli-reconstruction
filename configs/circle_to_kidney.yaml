@@ -1,0 +1,87 @@
+data_module: data.circle_to_kidney
+seed: 1234
+device: cpu
+
+gamma_pretrain_epochs: 1000
+pretraining_early_stopping:
+  enabled: false
+
+epochs: 8000
+pde_type: pinn
+lr: 0.001
+n_int: 3000
+n_bnd: 1500
+save_freq: 100
+save_dir: results/circle_to_kidney
+
+hidden_dim: 128
+num_layers: 6
+arch_type: resnet
+
+adjoint_weights:
+  adjoint_pde: 1.0
+  adjoint_D_free: 50.0
+  adjoint_N_fixed: 100.0
+shape_weight: 1.0
+
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.05
+  fold: 100.0
+  fold_epsilon: 0.1
+  arc_length: 0.05
+  jacobian_identity: 0.0
+  tangential_stretch_variance: 50.0
+
+staged_regularization:
+  enabled: true
+  phases:
+    - name: uniform_stretch
+      start_epoch: 1000
+      weights:
+        fold: 100.0
+        tangential_stretch_variance: 50.0
+    - name: general_deformation
+      start_epoch: 1600
+      weights:
+        fold: 100.0
+        tangential_stretch_variance: 0.0
+
+early_stopping:
+  enabled: true
+  min_epochs: 3000
+  plateau_enabled: true
+  monitor: physical_loss
+  window_size: 200
+  threshold: 0.003
+  no_improvement_enabled: true
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 100
+  no_improvement_min_delta: 0.001
+  quality_enabled: true
+  quality_monitor: D_mismatch_relative
+  quality_max: 1.0e-4
+  combination_mode: and
+
+adaptive_regularization:
+  enabled: true
+  start_epoch: 2000
+  reg_keys: [fold]
+  primary_keys: [pde, D_free, neumann, D_mismatch]
+  alpha: 0.1
+  beta: 0.01
+  update_freq: 10
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+jacobian_guard:
+  enabled: true
+  min_det: 0.429
+
+stagnation_escape:
+  enabled: false

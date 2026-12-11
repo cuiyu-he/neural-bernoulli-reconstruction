@@ -1,0 +1,55 @@
+data_module: data.small_sphere_to_sphere
+spatial_dim: 3
+seed: 1234
+device: cpu
+
+gamma_pretrain_epochs: 1
+epochs: 4
+lr: 0.001
+learning_rates:
+  state: 0.001
+  adjoint: 0.001
+  geometry: 0.0001
+
+adjoint_weights:
+  adjoint_pde: 1.0
+  adjoint_D_free: 10.0
+  adjoint_N_fixed: 10.0
+shape_weight: 1.0
+
+n_int: 96
+n_bnd: 48
+resample_freq: 2
+save_freq: 1
+save_dir: results/smoke_test_3d
+
+hidden_dim: 24
+num_layers: 2
+arch_type: mlp
+
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  D_fixed: 50.0
+  anchor: 500.0
+  det_J: 0.5
+  fold: 1.0
+  fold_epsilon: 0.1
+  arc_length: 0.05
+  jacobian_identity: 0.0
+  tangential_stretch_variance: 0.5
+
+jacobian_guard:
+  enabled: true
+  min_det: 0.05
+
+early_stopping:
+  enabled: false
+
+adaptive_regularization:
+  enabled: false
+
+stagnation_escape:
+  enabled: false

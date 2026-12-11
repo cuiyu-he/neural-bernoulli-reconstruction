@@ -1,0 +1,83 @@
+data_module: data.eccentric_small_circle_to_lame_square
+multi_pde: true
+seed: 1234
+
+# Alternation gives each of the two state networks 1000 pretraining updates.
+gamma_pretrain_epochs: 2000
+pretraining_early_stopping:
+  enabled: false
+
+epochs: 8000
+pde_type: pinn
+lr: 0.001
+n_int: 3000
+n_bnd: 1500
+save_freq: 100
+geometry_efficiency_points: 256
+save_dir: results/multi_pde_small_accentric_circle_to_lame_square
+
+hidden_dim: 128
+num_layers: 6
+arch_type: resnet
+
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.0
+  fold: 1.0
+  fold_epsilon: 0.1
+  arc_length: 0.0
+  jacobian_identity: 0.0
+  tangential_stretch_variance: 0.0
+
+staged_regularization:
+  enabled: true
+  relative_to_geometry_start: true
+  phases:
+    - name: uniform_expansion
+      start_epoch: 0
+      weights:
+        det_J: 0.0
+        fold: 0.0
+        tangential_stretch_variance: 50.0
+    - name: general_deformation
+      start_epoch: 400
+      weights:
+        det_J: 0.0
+        fold: 1.0
+        tangential_stretch_variance: 0.0
+
+early_stopping:
+  enabled: true
+  min_epochs: 0
+  min_geometry_epochs: 1800
+  plateau_enabled: true
+  monitor: physical_loss
+  window_size: 200
+  threshold: 0.003
+  no_improvement_enabled: true
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 100
+  no_improvement_min_delta: 0.001
+  quality_enabled: true
+  quality_monitor: D_mismatch_relative
+  quality_max: 3.0e-3
+  combination_mode: and
+
+adaptive_regularization:
+  enabled: true
+  start_after_geometry_epochs: 400
+  reg_keys: [fold]
+  primary_keys: [pde, D_free, neumann, D_mismatch]
+  alpha: 0.1
+  beta: 0.01
+  update_freq: 10
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: false

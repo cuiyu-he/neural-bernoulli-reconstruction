@@ -1,0 +1,61 @@
+data_module: data.ellipse_to_flower
+multi_pde: true
+seed: 1234
+gamma_pretrain_epochs: 500
+pretraining_early_stopping:
+  enabled: true
+  monitor: 'physical_loss'
+  relative_target: 0.01
+epochs: 20000
+lr: 0.001
+n_int: 3000
+n_bnd: 2000
+save_freq: 10
+save_dir: results/multi_pde_ellipse_to_flower
+hidden_dim: 128
+num_layers: 6
+arch_type: resnet
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.5
+  tangential_stretch_variance: 0.5
+
+early_stopping:
+  enabled: true
+  min_epochs: 1000
+
+  plateau_enabled: true
+  monitor: 'physical_loss'
+  window_size: 100
+  threshold: 0.01
+
+  # Alternative stagnation criterion: A or B. Min delta is relative; 0.01 means 1%.
+  no_improvement_enabled: true
+  no_improvement_monitor: 'physical_loss'
+  no_improvement_window_size: 50
+  no_improvement_min_delta: 0.01
+
+  quality_enabled: true
+  quality_monitor: 'D_mismatch_relative'
+  quality_max: 0.01
+
+  combination_mode: 'and'
+
+adaptive_regularization:
+  enabled: true
+  reg_keys: ['anchor', 'det_J', 'tangential_stretch_variance']
+  primary_keys: ['pde', 'D_free', 'neumann', 'D_mismatch']
+  alpha: 0.1
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4

@@ -1,0 +1,65 @@
+data_module: data.flower_to_circle
+seed: 1234
+gamma_pretrain_epochs: 500
+pretraining_early_stopping:
+  enabled: true
+  monitor: 'physical_loss'
+  relative_target: 0.01
+epochs: 3000
+lr: 0.001
+n_int: 3000
+n_bnd: 600
+save_freq: 50
+save_dir: results/flower_to_circle
+# Increase model capacity for higher accuracy
+hidden_dim: 128      # Increase from 128 (default) to 256 if needed
+num_layers: 6        # Add extra layers if needed
+arch_type: resnet    # Optional: use a ResNet with SiLU activation for more accurate derivatives
+weights:
+  pde: 10.0 #1.0
+  D_free: 50.0 #5.0
+  N_free: 0.0      # Crucial for expansion. I have to remove it
+  neumann_fixed: 100.0 # 10.0
+  anchor: 500.0  # 50.0
+  D_fixed: 50.0  # 5.0  # hyperparameter training,
+  det_J: 0.5  # Stability belt
+  tangential_stretch_variance: 0.5       # Tangential-stretch variance regularization
+
+
+early_stopping:
+  enabled: true
+  min_epochs: 1500        # Minimum epochs before stopping can be triggered
+
+  # Plateau Criterion
+  plateau_enabled: true
+  monitor: 'physical_loss'
+  window_size: 400
+  threshold: 0.01        # 1% relative change
+
+  # Alternative stagnation criterion: A or B. Min delta is relative; 0.01 means 1%.
+  no_improvement_enabled: true
+  no_improvement_monitor: 'physical_loss'
+  no_improvement_window_size: 400
+  no_improvement_min_delta: 0.01
+
+  # Fixed-boundary Dirichlet relative error criterion
+  quality_enabled: true
+  quality_monitor: 'D_mismatch_relative'
+  quality_max: 0.01      # 1% relative RMS error
+
+  # Stop only when the plateau and quality criteria are both satisfied.
+  combination_mode: 'and'
+
+adaptive_regularization:
+  enabled: true
+  reg_keys: ['anchor', 'det_J', 'tangential_stretch_variance']
+  primary_keys: ['pde', 'D_free', 'neumann', 'D_mismatch']
+  alpha: 0.1
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4

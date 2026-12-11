@@ -1,0 +1,11 @@
+name: free-boundary-pinns
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch
+  - numpy
+  - matplotlib
+  - pyyaml
+  - pip

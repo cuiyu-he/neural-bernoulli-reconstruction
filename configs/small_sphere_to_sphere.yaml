@@ -1,0 +1,82 @@
+data_module: data.small_sphere_to_sphere
+spatial_dim: 3
+seed: 1234
+deterministic: true
+device: cpu
+
+gamma_pretrain_epochs: 500
+pretraining_early_stopping:
+  enabled: true
+  state_monitor: physical_loss
+  adjoint_monitor: adjoint_total
+  state_relative_target: 0.01
+  adjoint_relative_target: 0.01
+
+epochs: 6000
+lr: 0.001
+learning_rates:
+  state: 0.001
+  adjoint: 0.001
+  geometry: 0.0002
+
+adjoint_weights:
+  adjoint_pde: 1.0
+  adjoint_D_free: 10.0
+  adjoint_N_fixed: 10.0
+shape_weight: 1.0
+
+n_int: 1500
+n_bnd: 600
+resample_freq: 50
+save_freq: 100
+save_dir: results/small_sphere_to_sphere
+
+hidden_dim: 96
+num_layers: 4
+arch_type: resnet
+
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  D_fixed: 50.0
+  anchor: 500.0
+  det_J: 0.5
+  fold: 1.0
+  fold_epsilon: 0.1
+  arc_length: 0.0
+  jacobian_identity: 0.0
+  tangential_stretch_variance: 0.5
+
+staged_regularization:
+  enabled: false
+
+jacobian_guard:
+  enabled: true
+  min_det: 0.05
+
+early_stopping:
+  enabled: true
+  min_epochs: 1500
+  plateau_enabled: true
+  monitor: physical_loss
+  window_size: 100
+  threshold: 0.01
+  no_improvement_enabled: true
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 50
+  no_improvement_min_delta: 0.01
+  quality_enabled: true
+  quality_monitor: D_mismatch_relative
+  quality_max: 3.0e-3
+  combination_mode: and
+
+adaptive_regularization:
+  enabled: false
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4

@@ -1,0 +1,74 @@
+data_module: data.circle_to_flower
+seed: 1234
+gamma_pretrain_epochs: 100
+pretraining_early_stopping:
+  enabled: true
+  monitor: physical_loss
+  relative_target: 0.001
+
+epochs: 5000
+lr: 0.001
+n_int: 3000
+n_bnd: 1500
+save_freq: 100
+save_dir: results/circle_to_flower
+
+hidden_dim: 128
+num_layers: 6
+arch_type: resnet
+
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.5
+  arc_length: 0.0
+  tangential_stretch_variance: 0.5
+
+staged_regularization:
+  enabled: true
+  translation_end_epoch: 500
+  ramp_epochs: 100
+  det_J:
+    initial_weight: 10.0
+    final_weight: 0.05
+  arc_length:
+    initial_weight: 50.0
+    final_weight: 0.0
+  tangential_stretch_variance:
+    weight: 0.5
+
+early_stopping:
+  enabled: true
+  min_epochs: 2500
+  plateau_enabled: true
+  monitor: physical_loss
+  window_size: 200
+  threshold: 0.003
+  no_improvement_enabled: true
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 100
+  no_improvement_min_delta: 0.001
+  quality_enabled: true
+  quality_monitor: D_mismatch_relative
+  quality_max: 3.0e-3
+  combination_mode: and
+
+adaptive_regularization:
+  enabled: true
+  reg_keys: [det_J, tangential_stretch_variance]
+  primary_keys: [pde, D_free, neumann, D_mismatch]
+  alpha: 0.1
+  beta: 0.01
+  update_freq: 10
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4

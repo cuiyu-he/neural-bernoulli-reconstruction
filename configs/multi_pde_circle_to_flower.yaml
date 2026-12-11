@@ -1,0 +1,95 @@
+data_module: data.circle_to_flower
+multi_pde: true
+seed: 1234
+
+gamma_pretrain_epochs: 1000
+pretraining_early_stopping:
+  enabled: true
+  monitor: inner_total
+  relative_target: 0.01
+
+epochs: 10000
+lr: 0.001
+n_int: 3000
+n_bnd: 1500
+save_freq: 100
+geometry_efficiency_points: 256
+save_dir: results/multi_pde_circle_to_flower
+
+hidden_dim: 128
+num_layers: 6
+arch_type: resnet
+
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.05
+  arc_length: 0.0
+  jacobian_identity: 0.0
+  tangential_stretch_variance: 0.5
+
+staged_regularization:
+  enabled: true
+  relative_to_geometry_start: true
+  phases:
+    - name: translation
+      start_epoch: 0
+      weights:
+        det_J: 50.0
+        arc_length: 50.0
+        jacobian_identity: 100.0
+        tangential_stretch_variance: 0.5
+    - name: uniform_expansion
+      start_epoch: 500
+      transition_epochs: 200
+      weights:
+        det_J: 0.05
+        arc_length: 0.0
+        jacobian_identity: 0.0
+        tangential_stretch_variance: 50.0
+    - name: general_deformation
+      start_epoch: 1700
+      transition_epochs: 200
+      weights:
+        det_J: 0.05
+        arc_length: 0.0
+        jacobian_identity: 0.0
+        tangential_stretch_variance: 0.5
+
+early_stopping:
+  enabled: true
+  min_epochs: 3500
+  min_geometry_epochs: 1800
+  plateau_enabled: true
+  monitor: physical_loss
+  window_size: 100
+  threshold: 0.003
+  no_improvement_enabled: true
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 50
+  no_improvement_min_delta: 0.001
+  quality_enabled: true
+  quality_monitor: D_mismatch_relative
+  quality_max: 1.0e-4
+  combination_mode: and
+
+adaptive_regularization:
+  enabled: true
+  start_after_geometry_epochs: 1500
+  reg_keys: [det_J, tangential_stretch_variance]
+  primary_keys: [pde, D_free, neumann, D_mismatch]
+  alpha: 0.1
+  beta: 0.01
+  update_freq: 10
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4

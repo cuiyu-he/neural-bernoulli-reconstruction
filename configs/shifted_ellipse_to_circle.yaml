@@ -1,0 +1,63 @@
+adaptive_regularization:
+  alpha: 0.1
+  enabled: true
+  max_scale: 1.0
+  min_scale: 0.0001
+  primary_keys:
+  - pde
+  - D_free
+  - neumann
+  - D_mismatch
+  reg_keys:
+  - anchor
+  - det_J
+  - tangential_stretch_variance
+arch_type: resnet
+data_module: data.shifted_ellipse_to_circle
+early_stopping:
+  combination_mode: and
+  enabled: true
+  min_epochs: 500
+  monitor: physical_loss
+  no_improvement_enabled: true
+  no_improvement_min_delta: 0.01
+  no_improvement_monitor: physical_loss
+  no_improvement_window_size: 50
+  plateau_enabled: true
+  quality_enabled: true
+  quality_max: 0.01
+  quality_monitor: D_mismatch_relative
+  threshold: 0.01
+  window_size: 100
+epochs: 2000
+gamma_pretrain_epochs: 500
+hidden_dim: 128
+lr: 0.001
+n_bnd: 400
+n_int: 2000
+num_layers: 6
+pretraining_early_stopping:
+  enabled: true
+  monitor: physical_loss
+  relative_target: 0.01
+save_dir: /Users/ch66875/Documents/Bilevel_NN_TopologyOptimization/results/adjoint_shifted_ellipse_to_circle
+save_freq: 10
+seed: 1234
+stagnation_escape:
+  cooldown: 100
+  enabled: true
+  parameter_noise_std: 0.0001
+  reset_optimizer_state: true
+weights:
+  D_fixed: 50.0
+  D_free: 50.0
+  N_free: 5.0
+  anchor: 500.0
+  det_J: 0.5
+  neumann_fixed: 100.0
+  pde: 10.0
+  tangential_stretch_variance: 0.5
+update_scheme: adjoint
+pde_type: pinn
+device: cpu
+wandb: false

@@ -1,0 +1,39 @@
+data_module: data.multi_pde_circle_to_circle
+multi_pde: true
+seed: 1234
+gamma_pretrain_epochs: 0
+epochs: 4
+lr: 0.001
+n_int: 200
+n_bnd: 80
+save_freq: 2
+save_dir: results/multi_pde_circle_to_circle
+hidden_dim: 32
+num_layers: 2
+arch_type: mlp
+weights:
+  pde: 10.0
+  D_free: 50.0
+  N_free: 0.0
+  neumann_fixed: 100.0
+  anchor: 500.0
+  D_fixed: 50.0
+  det_J: 0.5
+  tangential_stretch_variance: 0.5
+
+early_stopping:
+  enabled: false
+
+adaptive_regularization:
+  enabled: true
+  reg_keys: ['anchor', 'det_J', 'tangential_stretch_variance']
+  primary_keys: ['pde', 'D_free', 'neumann', 'D_mismatch']
+  alpha: 0.1
+  min_scale: 1.0e-4
+  max_scale: 1.0
+
+stagnation_escape:
+  enabled: true
+  cooldown: 100
+  reset_optimizer_state: true
+  parameter_noise_std: 1.0e-4
