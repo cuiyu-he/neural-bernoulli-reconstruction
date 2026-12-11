@@ -66,10 +66,8 @@ python main_continue_training.py \
 | 7 | Eccentric circle to flower | `circle_to_flower_u2_20260909_190648`, resumed as `circle_to_flower_u2_20260909_193626` | `adjoint_circle_to_flower_u2_20261104_134904` |
 | 8 | Flower, three PDE datasets | `multi_pde_circle_to_flower_20260730_114501` | |
 | 9 | Eccentric circle to kidney | `circle_to_kidney_20260911_085820`, resumed as `circle_to_kidney_20260911_140020` | `adjoint_circle_to_kidney_20261104_154116` |
-| 10 | Circle to rounded astroid | `circle_to_rounded_astroid_20261001_232357` (see note below) | |
+| 10 | Circle to rounded astroid | `circle_to_rounded_astroid_20261211_135443` | |
 | 11 | Sphere to sphere (3D) | `small_sphere_to_sphere_20261009_091637` | |
-
-**Note on Case 10.** The listed Case 10 run additionally penalizes the gradient magnitude of the state on the cavity boundary against that of the exact state (`weights.N_free`, `weights.enable_N_free`). This term uses information that is not available in the inverse problem. A rerun without this term will replace it here.
 
 ### Hardware and random seeds
 

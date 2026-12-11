@@ -1,12 +1,12 @@
 # Run README
 
-Generated at: `2026-10-01 23:23:58`
+Generated at: `2026-12-11 13:54:48`
 
 ## Run
 
 - Run type: `fresh`
 - Config file: `/Users/ch66875/Documents/Bilevel_NN_TopologyOptimization/configs/circle_to_astroid.yaml`
-- Save directory: `/Users/ch66875/Documents/Bilevel_NN_TopologyOptimization/results/circle_to_rounded_astroid_20261001_232357`
+- Save directory: `/Users/ch66875/Documents/Bilevel_NN_TopologyOptimization/results/circle_to_rounded_astroid_20261211_135443`
 - Data module: `data.circle_to_rounded_astroid`
 
 ## Shape Definitions
@@ -59,6 +59,7 @@ def phi_fixed(x):
 - `arch_type`: `resnet`
 - `hidden_dim`: `128`
 - `num_layers`: `6`
+- `spatial_dim`: `2`
 
 ## Training Parameters
 
@@ -76,8 +77,8 @@ def phi_fixed(x):
 
 - `pde`: `10.0`
 - `D_free`: `50.0`
-- `enable_N_free`: `True`
-- `N_free`: `50.0`
+- `enable_N_free`: `False`
+- `N_free`: `0.0`
 - `neumann_fixed`: `100.0`
 - `anchor`: `500.0`
 - `D_fixed`: `50.0`
@@ -126,7 +127,7 @@ update_freq: 10
 
 ## Additional Run Metadata
 
-- `run_id`: `20261001_232357`
+- `run_id`: `20261211_135443`
 - `base_save_dir`: `/Users/ch66875/Documents/Bilevel_NN_TopologyOptimization/results/circle_to_rounded_astroid`
 
 ## Full Configuration
@@ -186,7 +187,7 @@ num_layers: 6
 pde_type: pinn
 pretraining_early_stopping:
   enabled: false
-save_dir: results/circle_to_rounded_astroid_20261001_232357
+save_dir: results/circle_to_rounded_astroid_20261211_135443
 save_freq: 100
 seed: 1234
 shape_weight: 1.0
@@ -208,11 +209,11 @@ stagnation_escape:
 weights:
   D_fixed: 50.0
   D_free: 50.0
-  N_free: 50.0
+  N_free: 0.0
   anchor: 500.0
   arc_length: 0.05
   det_J: 0.05
-  enable_N_free: true
+  enable_N_free: false
   fold: 100.0
   fold_epsilon: 0.1
   jacobian_identity: 0.0

@@ -52,7 +52,7 @@ num_layers: 6
 pde_type: pinn
 pretraining_early_stopping:
   enabled: false
-save_dir: results/circle_to_rounded_astroid_20261001_232357
+save_dir: results/circle_to_rounded_astroid_20261211_135443
 save_freq: 100
 seed: 1234
 shape_weight: 1.0
@@ -74,11 +74,11 @@ stagnation_escape:
 weights:
   D_fixed: 50.0
   D_free: 50.0
-  N_free: 50.0
+  N_free: 0.0
   anchor: 500.0
   arc_length: 0.05
   det_J: 0.05
-  enable_N_free: true
+  enable_N_free: false
   fold: 100.0
   fold_epsilon: 0.1
   jacobian_identity: 0.0
